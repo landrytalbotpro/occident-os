@@ -85,7 +85,7 @@ export function BottomNav() {
 
       <nav
         aria-label="Principal"
-        className="border-border bg-surface-0 fixed inset-x-0 bottom-0 z-30 flex h-[calc(64px+env(safe-area-inset-bottom))] border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="border-border bg-surface-0 fixed inset-x-0 bottom-0 z-30 flex h-[calc(64px+env(safe-area-inset-bottom))] border-t pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
       >
         {primary.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
