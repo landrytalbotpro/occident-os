@@ -25,15 +25,25 @@ export async function saveRenewal(_prev: FormState, formData: FormData): Promise
   let error: { code?: string } | null;
   if (id) {
     const { prospect_id, ...patch } = parsed.data;
-    const { data: existing } = await supabase.from("renewals").select("month").eq("id", id).maybeSingle();
+    // El vencimiento debe pertenecer al contacto enviado (y ser visible por RLS)
+    const { data: existing } = await supabase
+      .from("renewals")
+      .select("month")
+      .eq("id", id)
+      .eq("prospect_id", prospect_id)
+      .maybeSingle();
     if (!existing) return { error: "Este vencimiento ya no existe.", values };
     // Si cambia el mes, el «ya llamado» deja de valer
     const reset = (existing as { month: number }).month !== patch.month ? { handled_year: null } : {};
-    ({ error } = await supabase
+    const res = await supabase
       .from("renewals")
       .update({ ...patch, ...reset })
       .eq("id", id)
-      .eq("prospect_id", prospect_id));
+      .eq("prospect_id", prospect_id)
+      .select("id");
+    error = res.error;
+    // Una actualización que no toca ninguna fila es un fallo, no un éxito
+    if (!error && !res.data?.length) return { error: "Este vencimiento ya no existe.", values };
   } else {
     ({ error } = await supabase.from("renewals").insert(parsed.data));
   }
@@ -51,12 +61,15 @@ export async function saveRenewal(_prev: FormState, formData: FormData): Promise
   return { ok: true };
 }
 
-export async function deleteRenewal(formData: FormData): Promise<void> {
+/** Devuelve ok solo si se ha borrado de verdad una fila. */
+export async function deleteRenewal(formData: FormData): Promise<{ ok: boolean }> {
   const id = z.uuid().safeParse(formData.get("id"));
-  if (!id.success) return;
+  if (!id.success) return { ok: false };
   const supabase = await createClient();
-  await supabase.from("renewals").delete().eq("id", id.data);
+  const { data, error } = await supabase.from("renewals").delete().eq("id", id.data).select("id");
+  if (error || !data?.length) return { ok: false };
   refresh();
+  return { ok: true };
 }
 
 /** «Contactado»: marca como tratada la ocurrencia vigente (vuelve sola el año siguiente). */

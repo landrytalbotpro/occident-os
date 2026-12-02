@@ -34,6 +34,7 @@ export function RenewalRow({
 }) {
   const [mode, setMode] = useState<"view" | "edit" | "delete">("view");
   const [pending, start] = useTransition();
+  const [failed, setFailed] = useState(false);
   const label = `${r.product} · ${monthLabel(r.month)}`;
 
   if (mode === "edit") {
@@ -58,6 +59,11 @@ export function RenewalRow({
             <Status r={r} today={today} />
           </div>
           {r.note && <p className="text-muted mt-0.5 break-words">{r.note}</p>}
+          {failed && (
+            <p role="alert" className="text-danger mt-1 text-[13px]">
+              No se pudo eliminar. Recarga la página e inténtalo de nuevo.
+            </p>
+          )}
         </div>
         {mode === "view" && (
           <div className="flex shrink-0 gap-1">
@@ -101,7 +107,14 @@ export function RenewalRow({
               onClick={() => {
                 const fd = new FormData();
                 fd.set("id", r.id);
-                start(() => deleteRenewal(fd));
+                setFailed(false);
+                start(async () => {
+                  const res = await deleteRenewal(fd);
+                  if (!res.ok) {
+                    setFailed(true);
+                    setMode("view");
+                  }
+                });
               }}
               className="bg-danger text-on-brand inline-flex h-8 items-center rounded-sm px-3 text-[13px] font-semibold disabled:opacity-50"
             >

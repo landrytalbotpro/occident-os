@@ -65,3 +65,15 @@ test("summary cuenta detectadas, pronto y faltan", () => {
   assert.deepEqual(s.missing, ["salud", "vida"]);
   assert.equal(s.potential, "alto");
 });
+
+test("parseImport ignora valores que no son texto ni número", () => {
+  const v = parseImport(
+    '{"nombre":{"x":1},"necesidades":["a"],"perfil":{"p":1},"seguros":{"coche":{"mes":{"m":1},"compania":{"c":1},"precio":[409]},"hogar":"Mapfre"}}',
+    "2026-12-02",
+  );
+  assert.equal(v.client.name, "");
+  assert.equal(v.notes.need, "");
+  assert.equal(v.profile, "");
+  assert.deepEqual(v.policies.coche, { month: null, company: "", price: "" });
+  assert.deepEqual(v.policies.hogar, { month: null, company: "", price: "" });
+});
