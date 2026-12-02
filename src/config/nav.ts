@@ -5,6 +5,7 @@ import {
   KanbanSquare,
   CalendarDays,
   CheckSquare,
+  ClipboardList,
   Package,
   Settings,
   type LucideIcon,
@@ -20,6 +21,7 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { href: "/dashboard", label: "Inicio", icon: LayoutDashboard, mobile: true },
+  { href: "/ficha", label: "Ficha", icon: ClipboardList, mobile: true },
   { href: "/crm/prospects", label: "Prospects", icon: Users, mobile: true },
   { href: "/crm/clients", label: "Clientes", icon: UserCheck },
   { href: "/pipeline", label: "Pipeline", icon: KanbanSquare },
