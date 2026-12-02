@@ -261,9 +261,12 @@ const NOTE_KEYS: Record<string, keyof VisitData["notes"]> = {
   pasos: "next",
 };
 
+/** Solo valores escalares: un objeto o una lista se ignoran (nada de "[object Object]"). */
+const scalar = (x: unknown): string => (typeof x === "string" || typeof x === "number" ? String(x) : "");
+
 /** "octubre", "oct", "10" → 10. Desconocido → null. */
 export function parseMonth(v: unknown): number | null {
-  const t = norm(v);
+  const t = norm(scalar(v));
   if (!t) return null;
   if (/^\d+$/.test(t)) {
     const n = +t;
@@ -284,7 +287,7 @@ export function parseImport(txt: string, today: string, agent = ""): VisitData {
   const v = emptyVisit(today, agent);
 
   for (const [k, val] of Object.entries(d)) {
-    if (val == null || typeof val === "object") continue;
+    if (scalar(val) === "") continue;
     const ck = CLIENT_KEYS[norm(k)];
     if (ck) v.client[ck] = String(val);
     const nk = NOTE_KEYS[norm(k)];
@@ -294,7 +297,7 @@ export function parseImport(txt: string, today: string, agent = ""): VisitData {
   v.client.pref = pref ?? "Teléfono";
   if (!v.client.date) v.client.date = today;
 
-  const profile = norm(d.perfil);
+  const profile = norm(scalar(d.perfil));
   if (profile in PROFILES) v.profile = profile as ProfileId;
 
   const seguros = d.seguros;
@@ -303,11 +306,7 @@ export function parseImport(txt: string, today: string, agent = ""): VisitData {
       const id = PRODUCT_ALIASES[norm(k)];
       if (!id) continue;
       const s = val && typeof val === "object" ? (val as Record<string, unknown>) : {};
-      v.policies[id] = {
-        month: parseMonth(s.mes),
-        company: s.compania != null ? String(s.compania) : "",
-        price: s.precio != null ? String(s.precio) : "",
-      };
+      v.policies[id] = { month: parseMonth(s.mes), company: scalar(s.compania), price: scalar(s.precio) };
     }
   }
   return v;
