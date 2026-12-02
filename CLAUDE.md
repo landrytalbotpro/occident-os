@@ -7,7 +7,7 @@ Herramienta interna de trabajo de un agente comercial de seguros autónomo que t
 
 ## Reglas permanentes
 - NO es una web pública ni un portal oficial de Occident. No dar a entender lo contrario.
-- No inventar colores oficiales de Occident ni usar su logo: la marca es provisional y neutra, vía tokens.
+- Marca provisional en ROJO (decisión del usuario, dic. 2026), vía tokens: no es el código oficial de Occident, sin logo ni nombre de Occident en la UI. Se sustituye por el kit de marca autorizado cuando llegue.
 - No implementar publicidad, formularios públicos ni integraciones de captación de leads.
 - Solo datos ficticios. Nunca datos reales de clientes.
 - Minimización de datos (RGPD): no guardar DNI/NIE, fecha de nacimiento, datos de salud, IBAN ni dirección completa.

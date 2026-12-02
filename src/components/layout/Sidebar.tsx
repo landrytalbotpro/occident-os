@@ -18,11 +18,10 @@ export function SidebarNav() {
             aria-current={active ? "page" : undefined}
             className={cn(
               "relative flex h-9 items-center gap-3 rounded-sm px-3 font-semibold transition-colors",
-              active ? "bg-surface-2 text-strong" : "text-muted hover:bg-surface-2 hover:text-strong",
+              active ? "bg-brand text-on-brand" : "text-on-brand/70 hover:bg-on-brand/10 hover:text-on-brand",
             )}
           >
-            {active && <span className="rounded-pill bg-brand absolute inset-y-2 left-0 w-0.5" aria-hidden />}
-            <Icon className={cn("size-[18px]", active && "text-brand")} aria-hidden />
+            <Icon className="size-[18px]" aria-hidden />
             {label}
           </Link>
         );

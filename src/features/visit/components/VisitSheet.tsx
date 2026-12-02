@@ -167,10 +167,10 @@ export function VisitSheet() {
 
   return (
     <div className="space-y-4 print:space-y-2">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="from-ink via-ink to-brand text-on-brand print:text-strong flex flex-wrap items-end justify-between gap-3 rounded-md bg-gradient-to-br p-5 print:bg-none print:p-0">
         <div className="min-w-0">
-          <h1 className="text-strong text-[22px] leading-[30px] font-semibold">Ficha de visita</h1>
-          <p className="text-muted mt-0.5 print:hidden">
+          <h1 className="text-[22px] leading-[30px] font-semibold">Ficha de visita</h1>
+          <p className="text-on-brand/80 mt-0.5 print:hidden">
             Rellena solo lo que sepas. No se guarda nada: imprímela o guárdala en PDF para la plataforma.
           </p>
         </div>
@@ -179,7 +179,7 @@ export function VisitSheet() {
             <ClipboardPaste className="size-4" aria-hidden />
             Importar de Claude
           </Button>
-          <Button onClick={() => window.print()}>
+          <Button variant="secondary" onClick={() => window.print()}>
             <Printer className="size-4" aria-hidden />
             Imprimir / PDF
           </Button>
@@ -250,7 +250,7 @@ export function VisitSheet() {
                   "rounded-sm border px-3 py-2 text-left",
                   i === all.length - 1 && "col-span-2",
                   v.profile === id
-                    ? "border-brand bg-surface-2"
+                    ? "border-brand bg-brand-soft"
                     : "border-border bg-surface-0 hover:bg-surface-1",
                 )}
               >
@@ -396,7 +396,7 @@ export function VisitSheet() {
                 key={p.id}
                 className={cn(
                   "flex flex-col rounded-sm border",
-                  has ? "border-brand" : "border-border",
+                  has ? "border-brand bg-brand-soft/40" : "border-border",
                   isOpen && "ring-focus/30 ring-2",
                   !has && "print:hidden",
                 )}

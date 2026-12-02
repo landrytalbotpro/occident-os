@@ -7,11 +7,11 @@ export async function UserMenu() {
   const initial = user.email.charAt(0).toUpperCase() || "·";
   return (
     <div className="flex items-center gap-2">
-      <span className="text-muted hidden max-w-56 truncate sm:inline" title={user.email}>
+      <span className="text-on-brand/80 hidden max-w-56 truncate sm:inline" title={user.email}>
         {user.email}
       </span>
       <div
-        className="rounded-pill bg-surface-2 text-strong flex size-8 items-center justify-center text-xs font-semibold"
+        className="rounded-pill bg-on-brand text-brand flex size-8 items-center justify-center text-xs font-semibold"
         aria-hidden
       >
         {initial}
@@ -19,7 +19,7 @@ export async function UserMenu() {
       <form action={signOut} className="hidden lg:block">
         <button
           type="submit"
-          className="text-muted hover:bg-surface-2 hover:text-strong flex h-8 items-center gap-1.5 rounded-sm px-2 font-semibold"
+          className="text-on-brand/80 hover:bg-on-brand/15 hover:text-on-brand flex h-8 items-center gap-1.5 rounded-sm px-2 font-semibold"
         >
           <LogOut className="size-4" aria-hidden />
           Salir
@@ -31,6 +31,9 @@ export async function UserMenu() {
 
 export function UserMenuFallback() {
   return (
-    <div className="rounded-pill bg-surface-2 size-8 animate-pulse motion-reduce:animate-none" aria-hidden />
+    <div
+      className="rounded-pill bg-on-brand/30 size-8 animate-pulse motion-reduce:animate-none"
+      aria-hidden
+    />
   );
 }
