@@ -5,5 +5,5 @@ import { titleFor } from "@/config/nav";
 
 export function TopbarTitle() {
   const pathname = usePathname();
-  return <span className="text-strong truncate text-[15px] font-semibold">{titleFor(pathname)}</span>;
+  return <span className="text-on-brand truncate text-[15px] font-semibold">{titleFor(pathname)}</span>;
 }

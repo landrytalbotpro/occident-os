@@ -4,10 +4,13 @@
  * Los tokens marcados PROVISIONAL se sustituyen cuando llegue el kit de marca autorizado.
  */
 :root {
-  /* Marca — PROVISIONAL (neutros a propósito, no son colores oficiales) */
-  --brand-primary: #2e3338; /* PROVISIONAL */
-  --brand-primary-hover: #1f2327; /* PROVISIONAL */
-  --brand-accent: #4a5560; /* PROVISIONAL */
+  /* Marca — PROVISIONAL: rojo propio de la app, no es el código oficial de Occident.
+     Se sustituye por los valores del kit de marca autorizado cuando llegue. */
+  --brand-primary: #c8102e; /* PROVISIONAL */
+  --brand-primary-hover: #a50d26; /* PROVISIONAL */
+  --brand-accent: #e23a52; /* PROVISIONAL */
+  --brand-soft: #fdecef; /* PROVISIONAL: fondo suave para estados activos */
+  --brand-ink: #1c1c1e; /* PROVISIONAL: menú lateral y cabeceras oscuras */
   --on-brand: #ffffff;
 
   /* Superficies */

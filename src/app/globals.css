@@ -7,6 +7,8 @@
   --color-brand-hover: var(--brand-primary-hover);
   --color-accent: var(--brand-accent);
   --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--brand-ink);
   --color-surface-0: var(--surface-0);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
